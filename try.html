@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qasim Ali - Portfolio</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body { font-family: 'Space Grotesk', sans-serif; transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s ease; }
+    .font-syne { font-family: 'Syne', sans-serif; }
+    
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0,0); }
+      50% { transform: translate(30px, 30px); }
+    }
+    .animate-float-1 { animation: floatOrb 8s ease-in-out infinite; }
+    .animate-float-2 { animation: floatOrb 10s ease-in-out infinite reverse; }
+
+    /* CSS Only Marquee Loop */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee { animation: marquee 25s linear infinite; }
+
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+    .animate-scroll-line { animation: scrollLine 2s ease-in-out infinite; }
+
+    @keyframes pulse-custom {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    .animate-pulse-custom { animation: pulse-custom 2s infinite; }
+
+    /* Pure CSS Typing & Deleting Animation Loop */
+    @keyframes typingEffect {
+      0%, 90%, 100% { width: 0; }
+      15%, 40% { width: 10.5em; }
+      50%, 75% { width: 11.5em; }
+    }
+    @keyframes changeText {
+      0%, 45%, 100% { content: "Frontend Developer"; }
+      50%, 85% { content: "Creative UI Designer"; }
+    }
+    .css-typing::before {
+      content: "";
+      animation: changeText 10s infinite;
+    }
+    .css-typing {
+      display: inline-block;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #00f5a0;
+      animation: typingEffect 10s steps(18) infinite;
+      transition: border-color 0.3s ease;
+    }
+
+    /* ==========================================================================
+       🌟 ULTRA-PROFESSIONAL PURE CSS SCROLL-DRIVEN ANIMATIONS (NO JS)
+       ========================================================================== */
+    
+    /* 1. Bottom to Top Smooth Reveal */
+    @keyframes revealFromBottom {
+      from { opacity: 0; transform: translateY(80px); filter: blur(5px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    /* 2. Left to Right Smooth Reveal */
+    @keyframes revealFromLeft {
+      from { opacity: 0; transform: translateX(-100px); filter: blur(5px); }
+      to { opacity: 1; transform: translateX(0); filter: blur(0); }
+    }
+    /* 3. Right to Left Smooth Reveal */
+    @keyframes revealFromRight {
+      from { opacity: 0; transform: translateX(100px); filter: blur(5px); }
+      to { opacity: 1; transform: translateX(0); filter: blur(0); }
+    }
+
+    /* Scroll Animation Utility Classes (With Premium Easing and Timeline Bounds) */
+    .scroll-animate-bottom {
+      animation: revealFromBottom cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+
+    .scroll-animate-left {
+      animation: revealFromLeft cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+
+    .scroll-animate-right {
+      animation: revealFromRight cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+
+    /* Grid configuration for theme shifting bounds */
+    body.light-theme .bg-grid-layer {
+      background-image: linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px) !important;
+    }
+    
+    /* Smooth CSS Variable handling for complex layout cards */
+    .theme-card { transition: all 0.4s ease; }
+    .light-theme .theme-card::before { display: none !important; } /* Disables neon matrix grids on white view */
+  </style>
+</head>
+<body class="bg-[#060b14] text-[#cdd6f4] overflow-x-hidden relative min-h-screen selection:bg-[#00f5a0]/30 transition-all duration-300">
+
+  <div class="bg-grid-layer fixed inset-0 pointer-events-none z-0 bg-[linear-gradient(rgba(0,245,160,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,245,160,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
+
+  <div id="orb1" class="fixed w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-[radial-gradient(circle,rgba(0,245,160,0.08)_0%,transparent_70%)] -top-[100px] md:-top-[200px] -left-[100px] md:-left-[200px] rounded-full z-0 animate-float-1 pointer-events-none transition-all duration-500"></div>
+  <div id="orb2" class="fixed w-[250px] md:w-[500px] h-[250px] md:h-[500px] bg-[radial-gradient(circle,rgba(0,217,245,0.07)_0%,transparent_70%)] -bottom-[50px] md:-bottom-[100px] -right-[50px] md:-right-[100px] rounded-full z-0 animate-float-2 pointer-events-none transition-all duration-500"></div>
+
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-[100] px-6 md:px-12 py-5 flex items-center justify-between bg-[#060b14]/85 backdrop-blur-xl border-b border-[#00f5a0]/10 transition-all duration-300">
+    <a href="#" id="navLogo" class="font-syne text-xl md:text-2xl font-extrabold text-white tracking-tight">Qasim<span id="logoDot" class="text-[#00f5a0] transition-colors">.</span>Ali</a>
+    
+    <ul id="navLinks" class="hidden md:flex items-center gap-8 list-none">
+      <li><a href="#" class="text-white text-sm font-medium tracking-widest uppercase relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:bg-[#00f5a0] after:scale-x-100 origin-left transition-colors">Home</a></li>
+      <li><a href="#about" class="text-[#6c7a9c] text-sm font-medium tracking-widest uppercase relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:bg-[#00f5a0] after:scale-x-0 after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 origin-left">About</a></li>
+      <li><a href="#skills" class="text-[#6c7a9c] text-sm font-medium tracking-widest uppercase relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:bg-[#00f5a0] after:scale-x-0 after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 origin-left">Skills</a></li>
+      <li><a href="#projects" class="text-[#6c7a9c] text-sm font-medium tracking-widest uppercase relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:bg-[#00f5a0] after:scale-x-0 after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 origin-left">Projects</a></li>
+      <li><a href="#contact" class="text-[#6c7a9c] text-sm font-medium tracking-widest uppercase relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:bg-[#00f5a0] after:scale-x-0 after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 origin-left">Contact</a></li>
+    </ul>
+
+    <div class="flex items-center">
+      <button id="themeToggle" class="mr-4 p-2.5 rounded-full bg-white/5 border border-white/10 text-[#00f5a0] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer hover:shadow-[0_0_15px_rgba(0,245,160,0.2)]">
+        <svg id="themeMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="block"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="themeSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <a href="#contact" id="hireMeBtn" class="bg-transparent border border-[#00f5a0] text-[#00f5a0] px-4 md:px-5 py-2 rounded-[4px] text-xs md:text-[0.85rem] font-semibold tracking-widest uppercase duration-300 hover:bg-[#00f5a0] hover:text-[#060b14] hover:shadow-[0_0_20px_rgba(0,245,160,0.3)]">Hire Me</a>
+    </div>
+  </nav>
+
+  <section class="relative z-10 min-h-screen flex flex-col lg:flex-row items-center px-6 md:px-[8%] pt-32 pb-16 gap-12 lg:gap-16">
+    <div class="flex-1 text-center lg:text-left order-2 lg:order-1">
+      <div id="statusBadge" class="inline-flex items-center gap-2 bg-[#00f5a0]/10 border border-[#00f5a0]/20 text-[#00f5a0] text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-6 transition-all duration-300">
+        <span id="badgeDot" class="w-1.5 h-1.5 bg-[#00f5a0] rounded-full animate-pulse-custom"></span> Available for Work
+      </div>
+      <h1 id="heroTitle" class="font-syne text-[2.5rem] sm:text-[4.5vw] lg:text-[5rem] font-extrabold leading-[1.1] text-white mb-3 transition-colors">
+        Hi, I'm <span id="heroName" class="bg-gradient-to-r from-[#00f5a0] to-[#00d9f5] bg-clip-text text-transparent">Qasim Ali</span>
+      </h1>
+      
+      <div id="typingWrapper" class="font-syne text-[1.3rem] sm:text-[2.5vw] lg:text-[2.2rem] font-bold text-[#6c7a9c] mb-6 h-[1.3em] flex justify-center lg:justify-start items-center transition-colors">
+        <span class="mr-2">I am a</span>
+        <span id="typingCursor" class="css-typing text-white"></span>
+      </div>
+
+      <p id="heroDesc" class="text-[1rem] md:text-[1.05rem] text-[#6c7a9c] leading-[1.8] max-w-[480px] mx-auto lg:mx-0 mb-8 transition-colors">
+        I craft fast, high-performance, and fully responsive web experiences. Converting complex design mockups into pixel-perfect, clean code environments is my core expertise.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+        <a href="#projects" id="viewWorkBtn" class="inline-flex items-center gap-2 bg-[#00f5a0] text-[#060b14] px-6 md:px-8 py-3.5 rounded-[4px] font-bold text-sm md:text-[0.95rem] tracking-wide transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[0_10px_30px_rgba(0,245,160,0.3)]">
+          View My Work
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" id="contactBtn" class="inline-flex items-center gap-2 bg-transparent border border-white/15 text-white px-6 md:px-8 py-3.5 rounded-[4px] font-semibold text-sm md:text-[0.95rem] transition-all duration-300 hover:border-white/40 hover:bg-white/5 hover:-translate-y-[3px]">
+          Get In Touch
+        </a>
+      </div>
+    </div>
+
+    <div class="w-full lg:w-auto lg:flex-[0_0_460px] relative group order-1 lg:order-2 flex justify-center items-center">
+     <!-- HERO IMAGE SECTION ONLY -->
+    <div class="w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[380px] lg:h-[380px] rounded-full relative group order-1 lg:order-2 flex justify-center items-center">
+      <div class="relative w-full h-full rounded-full transition-all duration-750 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] z-10" style="animation: floatOrb 6s ease-in-out infinite;">
+        <div id="photoGlow" class="absolute -inset-[4px] rounded-full bg-gradient-to-b from-[#00f5a0]/20 via-white/5 to-transparent -z-1 opacity-60 group-hover:opacity-100 group-hover:blur-sm transition-all duration-700"></div>
+        <div id="photoFrame" class="w-full h-full overflow-hidden rounded-full bg-[#0d1626] border border-white/10 relative z-10 shadow-[0_30px_60px_rgba(0,0,0,0.5)] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-[#00f5a0]/30 group-hover:shadow-[0_30px_60px_rgba(0,217,245,0.12)]">
+          <img src="photo/2.png" alt="Qasim Ali" class="w-full h-full object-cover object-center grayscale-[10%] group-hover:grayscale-0 scale-110 group-hover:scale-115 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" style="animation: floatOrb 12s ease-in-out infinite alternate;">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#060b14]/40 via-transparent to-transparent pointer-events-none rounded-full"></div>
+        </div>
+        <div id="badgeExp" class="absolute bottom-2 right-2 bg-[#060b14]/95 backdrop-blur-md border border-white/10 rounded-[14px] p-4 min-w-[100px] flex flex-col items-center justify-center shadow-2xl transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-20 group-hover:-translate-y-2 group-hover:border-[#00d9f5]/40">
+          <div id="badgeExpText" class="font-syne text-2xl lg:text-3xl font-extrabold bg-gradient-to-r from-white to-[#8ba0cc] bg-clip-text text-transparent leading-none">2+</div>
+          <div class="text-[0.6rem] text-[#6c7a9c] font-bold uppercase tracking-widest mt-1 text-center leading-tight">Years<br/>Active</div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[#6c7a9c] text-[0.75rem] tracking-widest uppercase z-10 invisible lg:visible">
+      <div class="w-[1px] h-[40px] bg-gradient-to-b from-transparent to-[#00f5a0] animate-scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <section id="about" class="relative z-10 py-24 px-6 md:px-[8%] border-t border-white/5 bg-[#080f1c]/40 overflow-hidden transition-all duration-300">
+    <div class="max-w-5xl mx-auto mb-12 group/head relative scroll-animate-bottom">
+      <div id="aboutHeadingCard" class="theme-card bg-[#0d1626] border border-white/5 rounded-[16px] p-6 md:p-8 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02] hover:border-yellow-500/20 hover:shadow-[0_20px_40px_rgba(234,179,8,0.15)] relative overflow-hidden z-10 text-center lg:text-left before:content-[''] before:absolute before:inset-0 before:-z-1 before:opacity-0 before:bg-[linear-gradient(135deg,rgba(2,48,32,0.95)_0%,rgba(234,179,8,0.2)_100%)] before:transition-opacity before:duration-500 group-hover/head:before:opacity-100 group-hover/head:z-50">
+        <p id="biographyLabel" class="text-[#00f5a0] text-xs font-bold tracking-[0.2em] uppercase mb-2 transition-all duration-300 group-hover/head:text-yellow-400 relative z-50">01 // EXECUTIVE BIOGRAPHY</p>
+        <h2 id="aboutTitle" class="font-syne text-3xl md:text-5xl font-extrabold text-white tracking-tight relative z-50 transition-colors">About Me</h2>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div id="aboutTextContent" class="lg:col-span-7 text-[#6c7a9c] text-[1rem] md:text-[1.1rem] leading-[1.8] space-y-6 transition-colors scroll-animate-left">
+          <p>Hello! I am <strong class="text-white toggle-txt">Qasim Ali</strong>, a multi-disciplinary Frontend Web Developer and Creative UI Architect. I specialize in building highly performant, visually elite web interfaces that deliver premium user experiences across scale. My core development strategy focuses on clean markup engineering and fluid interface optimization.</p>
+          <p>Equipped with a professional <strong class="text-white toggle-txt">Diploma in Computer Information Technology (CIT)</strong>, my technical scope spans far beyond basic front-end layout configurations. I possess solid foundations in system workflows, repository pipelines, and client-side design system patterns, enabling me to turn abstract Figma prototypes into semantic, high-contrast, production-ready code.</p>
+          <p>Whether deploying clean structures through native utility vectors or organizing advanced wireframe matrices, I emphasize building responsive code systems that reduce layout layout overhead weights and maintain responsive consistency across mobile and desktop viewports.</p>
+          <blockquote id="aboutQuote" class="border-l-2 border-[#00f5a0] pl-4 italic text-sm text-white/70 bg-white/5 py-4 pr-3 rounded-r-[6px] transition-all">"I do not merely compose static template architectures; I engineer modular, pixel-perfect digital ecosystems thoroughly optimized across fluid presentation screens."</blockquote>
+        </div>
+
+        <div class="lg:col-span-5 group/qual relative scroll-animate-right">
+          <div id="qualCard" class="theme-card bg-[#0d1626] border border-white/5 rounded-[16px] p-6 md:p-8 space-y-6 shadow-xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02] hover:border-yellow-500/20 hover:shadow-[0_25px_50px_rgba(234,179,8,0.15)] relative overflow-hidden z-10 before:content-[''] before:absolute before:inset-0 before:-z-1 before:opacity-0 before:bg-[linear-gradient(135deg,rgba(2,48,32,0.95)_0%,rgba(234,179,8,0.2)_100%)] before:transition-opacity before:duration-500 group-hover/qual:before:opacity-100">
+            <h3 id="qualTitle" class="font-syne text-white font-bold text-lg border-b border-white/10 pb-3 relative z-10 transition-colors">Technical Profile</h3>
+            <div id="qualSpecs" class="space-y-3 pb-2 border-b border-white/10 relative z-10 text-xs sm:text-sm">
+              <div class="flex justify-between items-center py-0.5"><span class="text-[#6c7a9c] build-txt">Academic Bounds</span><span class="text-white toggle-txt font-medium text-right">Diploma in CIT</span></div>
+              <div class="flex justify-between items-center py-0.5"><span class="text-[#6c7a9c] build-txt">Core Matrix</span><span class="text-white toggle-txt font-medium text-right">Frontend Systems</span></div>
+              <div class="flex justify-between items-center py-0.5"><span class="text-[#6c7a9c] build-txt">Toolchains</span><span class="text-white toggle-txt font-medium text-right">Git, Tailwind, Vercel</span></div>
+            </div>
+
+            <div class="space-y-4 pt-2 relative z-10">
+              <h4 id="perfTitle" class="text-white font-bold text-sm uppercase tracking-wider font-syne mb-2 group-hover/qual:text-yellow-400 transition-colors">Proficiency Metrics</h4>
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold"><span class="text-white toggle-txt">HTML5 & Structural CSS3</span><span class="text-[#00f5a0] progress-percent group-hover/qual:text-yellow-400 transition-colors">95%</span></div>
+                <div class="w-full h-1.5 bg-[#060b14] rounded-full overflow-hidden p-[1px] border border-white/5 progress-bar-bg"><div class="h-full bg-gradient-to-r from-[#00f5a0] to-[#00d9f5] progress-fill rounded-full transition-all duration-500" style="width: 95%;"></div></div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold"><span class="text-white toggle-txt">Tailwind CSS Engineering</span><span class="text-[#00f5a0] progress-percent group-hover/qual:text-yellow-400 transition-colors">92%</span></div>
+                <div class="w-full h-1.5 bg-[#060b14] rounded-full overflow-hidden p-[1px] border border-white/5 progress-bar-bg"><div class="h-full bg-gradient-to-r from-[#00f5a0] to-[#00d9f5] progress-fill rounded-full transition-all duration-500" style="width: 92%;"></div></div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold"><span class="text-white toggle-txt">UI Wireframing & Layout Design</span><span class="text-[#00f5a0] progress-percent group-hover/qual:text-yellow-400 transition-colors">88%</span></div>
+                <div class="w-full h-1.5 bg-[#060b14] rounded-full overflow-hidden p-[1px] border border-white/5 progress-bar-bg"><div class="h-full bg-gradient-to-r from-[#00f5a0] to-[#00d9f5] progress-fill rounded-full transition-all duration-500" style="width: 88%;"></div></div>
+              </div>
+            </div>
+            <div id="qualFooter" class="flex justify-between items-center text-sm pt-4 border-t border-white/10 relative z-10 transition-colors"><span class="text-[#6c7a9c] build-txt">Contract Matrix</span><span id="availTag" class="text-[#00f5a0] font-bold uppercase tracking-wider text-xs bg-[#00f5a0]/10 px-2.5 py-1 rounded transition-all">Available Now</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="relative z-10 py-24 px-6 md:px-[8%] border-t border-white/5 overflow-hidden transition-all duration-300">
+    <div class="max-w-5xl mx-auto mb-12 scroll-animate-bottom">
+      <p id="skillsLabel" class="text-[#00f5a0] text-xs font-bold tracking-[0.2em] uppercase mb-3 text-center transition-colors">02 // CAPABILITIES</p>
+      <h2 id="skillsTitle" class="font-syne text-3xl md:text-5xl font-extrabold text-white text-center transition-colors">My Tech & Creative Stack</h2>
+    </div>
+
+    <div id="marqueeContainer" class="relative w-full overflow-hidden border-y border-white/5 py-8 mb-16 bg-[#0d1626]/30 transition-colors scroll-animate-bottom">
+      <div class="flex w-[200%] animate-marquee whitespace-nowrap gap-6">
+        <div class="flex justify-around w-1/2 text-white font-medium text-sm md:text-base gap-6 marquee-text">
+          <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-2.5 rounded-full"><span class="w-1.5 h-1.5 bg-[#00f5a0] marquee-dot rounded-full"></span>HTML5</div>
+          <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-2.5 rounded-full"><span class="w-1.5 h-1.5 bg-[#00f5a0] marquee-dot rounded-full"></span>CSS3</div>
+          <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-2.5 rounded-full"><span class="w-1.5 h-1.5 bg-[#00f5a0] marquee-dot rounded-full"></span>Tailwind CSS</div>
+          <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-2.5 rounded-full"><span class="w-1.5 h-1.5 bg-[#00f5a0] marquee-dot rounded-full"></span>JavaScript</div>
+          <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-2.5 rounded-full"><span class="w-1.5 h-1.5 bg-[#00f5a0] marquee-dot rounded-full"></span>Git & GitHub</div>
+          <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-2.5 rounded-full"><span class="w-1.5 h-1.5 bg-[#00f5a0] marquee-dot rounded-full"></span>Figma Workspace</div>
+        </div>
+        <div class="flex justify-around w-1/2 text-white font-medium text-sm md:text-base gap-6 marquee-text">
+          <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-2.5 rounded-full"><span class="w-1.5 h-1.5 bg-[#00f5a0] marquee-dot rounded-full"></span>HTML5</div>
+          <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-2.5 rounded-full"><span class="w-1.5 h-1.5 bg-[#00f5a0] marquee-dot rounded-full"></span>CSS3</div>
+          <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-2.5 rounded-full"><span class="w-1.5 h-1.5 bg-[#00f5a0] marquee-dot rounded-full"></span>Tailwind CSS</div>
+          <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-2.5 rounded-full"><span class="w-1.5 h-1.5 bg-[#00f5a0] marquee-dot rounded-full"></span>JavaScript</div>
+          <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-2.5 rounded-full"><span class="w-1.5 h-1.5 bg-[#00f5a0] marquee-dot rounded-full"></span>Git & GitHub</div>
+          <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-2.5 rounded-full"><span class="w-1.5 h-1.5 bg-[#00f5a0] marquee-dot rounded-full"></span>Figma Workspace</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="group/skill1 relative scroll-animate-left">
+        <div id="skillCard1" class="theme-card bg-[#0d1626] border border-white/5 rounded-[16px] p-6 md:p-8 shadow-xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03] hover:border-yellow-500/20 hover:shadow-[0_20px_40px_rgba(234,179,8,0.15)] relative overflow-hidden z-10 before:content-[''] before:absolute before:inset-0 before:-z-1 before:opacity-0 before:bg-[linear-gradient(135deg,rgba(2,48,32,0.95)_0%,rgba(234,179,8,0.2)_100%)] before:transition-opacity before:duration-500 group-hover/skill1:before:opacity-100">
+          <div class="text-[#00f5a0] skill-icon mb-4 relative z-10 transition-colors duration-300 group-hover/skill1:text-yellow-400"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16.5 9.4 7.55 4.24a1.79 1.79 0 0 0-2.5 1.55v12.42a1.79 1.79 0 0 0 2.5 1.55l8.95-5.17a1.79 1.79 0 0 0 0-3.1Z"/></svg></div>
+          <h4 class="font-syne text-white skill-title text-xl font-bold mb-2 relative z-10 transition-colors">Frontend Engineering</h4>
+          <p class="text-[#6c7a9c] group-hover/skill1:text-[#cbd5e1] text-sm leading-[1.6] relative z-10 transition-colors duration-300 skill-desc">Developing robust, standards-compliant HTML5 semantic markups and fast layout renders using highly optimized utility vectors via Tailwind CSS frameworks.</p>
+        </div>
+      </div>
+      <div class="group/skill2 relative scroll-animate-right">
+        <div id="skillCard2" class="theme-card bg-[#0d1626] border border-white/5 rounded-[16px] p-6 md:p-8 shadow-xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03] hover:border-yellow-500/20 hover:shadow-[0_20px_40px_rgba(234,179,8,0.15)] relative overflow-hidden z-10 before:content-[''] before:absolute before:inset-0 before:-z-1 before:opacity-0 before:bg-[linear-gradient(135deg,rgba(2,48,32,0.95)_0%,rgba(234,179,8,0.2)_100%)] before:transition-opacity before:duration-500 group-hover/skill2:before:opacity-100">
+          <div class="text-[#00d9f5] skill-icon mb-4 relative z-10 transition-colors duration-300 group-hover/skill2:text-yellow-400"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M21 15H3M9 21V15"/></svg></div>
+          <h4 class="font-syne text-white skill-title text-xl font-bold mb-2 relative z-10 transition-colors">UI Systems & Asset Design</h4>
+          <p class="text-[#6c7a9c] group-hover/skill2:text-[#cbd5e1] text-sm leading-[1.6] relative z-10 transition-colors duration-300 skill-desc">Configuring advanced typography scales, wireframe matrices, digital layouts, and comprehensive branding guidelines tailored for fast frontend conversion loops.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="relative z-10 py-24 px-6 md:px-[8%] border-t border-white/5 bg-[#080f1c]/40 overflow-hidden transition-all duration-300">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 scroll-animate-bottom">
+        <div>
+          <p id="projectsLabel" class="text-[#00f5a0] text-xs font-bold tracking-[0.2em] uppercase mb-3 transition-colors">03 // SELECTED WORK</p>
+          <h2 id="projectsTitle" class="font-syne text-3xl md:text-5xl font-extrabold text-white transition-colors">Featured Projects</h2>
+        </div>
+        <span id="projectCounter" class="text-[#6c7a9c] text-sm font-medium tracking-wider uppercase border border-white/10 px-4 py-2 rounded-[4px] bg-[#060b14]/50 transition-colors">Showing 3 of 20+ Items</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <div id="pCard1" class="theme-card group bg-[#0d1626] border border-white/5 rounded-[12px] overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-[#00f5a0]/20 hover:shadow-[0_20px_40px_rgba(0,245,160,0.15)] scroll-animate-left">
+          <div class="aspect-video w-full bg-[#162238] overflow-hidden relative border-b border-white/5">
+            <img src="photo/p1.png" alt="Digital Agency Hub Homepage" class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110 fallback-bg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-[#0c1e36] via-[#0d1626] to-[#060b14] p-6 text-center transition-transform duration-500 relative">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,245,160,0.08)_0%,transparent_60%)]"></div>
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#00f5a0" stroke-width="1.5" class="mb-2 opacity-70"><path d="M12 2L2 22h20L12 2z"/></svg>
+              <div class="text-white font-syne font-bold text-xs tracking-wide">agency-digital-nu.vercel.app</div>
+            </div>
+            <span class="absolute top-3 right-3 bg-[#060b14]/80 backdrop-blur-md text-[#00f5a0] border border-[#00f5a0]/20 text-[0.7rem] font-bold uppercase tracking-widest px-3 py-1 rounded-full z-10 proj-tag">Tailwind & Verc</span>
+          </div>
+          <div class="p-6 md:p-8">
+            <h3 class="font-syne text-white card-proj-title text-xl font-bold mb-2 group-hover:text-[#00f5a0] transition-colors">Modern Creative Agency Hub</h3>
+            <p class="text-[#6c7a9c] text-sm leading-[1.6] mb-6 card-proj-desc">Fully fluid web layout featuring nested CSS animations, grid elements, glassmorphism card templates, and optimized markup weights.</p>
+            <a href="https://agency-digital-nu.vercel.app" target="_blank" class="inline-flex items-center gap-2 text-white proj-btn text-xs font-bold tracking-widest uppercase hover:text-[#00f5a0] transition-colors">Launch Live Site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+          </div>
+        </div>
+
+        <div id="pCard2" class="theme-card group bg-[#0d1626] border border-white/5 rounded-[12px] overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-[#00d9f5]/20 hover:shadow-[0_20px_40px_rgba(0,217,245,0.15)] scroll-animate-bottom">
+          <div class="aspect-video w-full bg-[#162238] overflow-hidden relative border-b border-white/5">
+            <img src="photo/p2.png" alt="Premium Web System Homepage" class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110 fallback-bg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-[#0c2436] via-[#0d1626] to-[#060b14] p-6 text-center transition-transform duration-500 relative">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,217,245,0.08)_0%,transparent_60%)]"></div>
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#00d9f5" stroke-width="1.5" class="mb-2 opacity-70"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M21 15H3M9 21V15"/></svg>
+              <div class="text-white font-syne font-bold text-xs tracking-wide">lovely-puffpuff-4628fb.netlify.app</div>
+            </div>
+            <span class="absolute top-3 right-3 bg-[#060b14]/80 backdrop-blur-md text-[#00d9f5] border border-[#00d9f5]/20 text-[0.7rem] font-bold uppercase tracking-widest px-3 py-1 rounded-full z-10 proj-tag">Figma & Netli</span>
+          </div>
+          <div class="p-6 md:p-8">
+            <h3 class="font-syne text-white card-proj-title text-xl font-bold mb-2 group-hover:text-[#00d9f5] transition-colors">Premium Neo-Branding System</h3>
+            <p class="text-[#6c7a9c] text-sm leading-[1.6] mb-6 card-proj-desc">Complete brand visual architecture designed inside vector environment, featuring color presets, layout guidelines, and custom asset grids.</p>
+            <a href="https://lovely-puffpuff-4628fb.netlify.app" target="_blank" class="inline-flex items-center gap-2 text-white proj-btn text-xs font-bold tracking-widest uppercase hover:text-[#00d9f5] transition-colors">Launch Live Site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+          </div>
+        </div>
+
+        <div id="pCard3" class="theme-card group bg-[#0d1626] border border-white/5 rounded-[12px] overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-[#3b82f6]/20 hover:shadow-[0_20px_40px_rgba(59,130,246,0.15)] scroll-animate-right">
+          <div class="aspect-video w-full bg-[#162238] overflow-hidden relative border-b border-white/5">
+            <img src="photo/p4.png" alt="Dynamic Web App Homepage" class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110 fallback-bg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            
+            <div class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-[#0c1a36] via-[#0d1626] to-[#060b14] p-6 text-center transition-transform duration-500 relative">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.08)_0%,transparent_60%)]"></div>
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5" class="mb-2 opacity-70"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <div class="text-white font-syne font-bold text-xs tracking-wide">glistening-florentine-da969d.netlify.app</div>
+            </div>
+            <span class="absolute top-3 right-3 bg-[#060b14]/80 backdrop-blur-md text-[#3b82f6] border border-[#3b82f6]/20 text-[0.7rem] font-bold uppercase tracking-widest px-3 py-1 rounded-full z-10 Proj-tag">UI & Netli</span>
+          </div>
+          <div class="p-6 md:p-8">
+            <h3 class="font-syne text-white card-proj-title text-xl font-bold mb-2 group-hover:text-[#3b82f6] transition-colors">Interactive Web Application</h3>
+            <p class="text-[#6c7a9c] text-sm leading-[1.6] mb-6 card-proj-desc">Advanced responsive workspace deployment featuring fluid grid rendering layouts, interface performance tuning, and clean frontend code architecture.</p>
+            <a href="https://glistening-florentine-da969d.netlify.app" target="_blank" class="inline-flex items-center gap-2 text-white proj-btn text-xs font-bold tracking-widest uppercase hover:text-[#3b82f6] transition-colors">
+              Launch Live Site 
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="relative z-10 py-24 px-6 md:px-[8%] border-t border-white/5 overflow-hidden transition-all duration-300">
+    <div class="max-w-6xl mx-auto">
+      <div id="contactHeading" class="text-center mb-16 scroll-animate-bottom">
+        <p id="contactLabel" class="text-[#00f5a0] text-xs font-bold tracking-[0.2em] uppercase mb-3 transition-colors">04 // INTERACTIVE HUB</p>
+        <h2 id="contactTitle" class="font-syne text-3xl md:text-5xl font-extrabold text-white mb-6 transition-colors">Let's Craft Something Great</h2>
+        <p id="contactDesc" class="text-[#6c7a9c] max-w-xl mx-auto text-sm md:text-base leading-[1.7] transition-colors">Seeking freelance projects, full-time remote engineering positions, or creative corporate branding collaborations? Drop a message right away!</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+        <div class="lg:col-span-5 space-y-6 flex flex-col justify-between scroll-animate-left">
+          <div class="space-y-4">
+            <a href="tel:+923074751470" id="contactPhoneCard" class="theme-card group flex items-center gap-5 bg-[#0d1626] border border-white/5 rounded-[16px] p-6 transition-all duration-500 hover:border-[#00f5a0]/30 hover:scale-[1.02] hover:shadow-[0_15px_30px_rgba(0,245,160,0.08)]">
+              <div id="phoneIcon" class="w-12 h-12 rounded-[10px] bg-[#00f5a0]/10 border border-[#00f5a0]/20 flex items-center justify-center text-[#00f5a0] group-hover:bg-[#00f5a0] group-hover:text-[#060b14] transition-all duration-300"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+              <div>
+                <div class="text-[0.7rem] text-[#6c7a9c] font-bold tracking-widest uppercase mb-0.5">Call / WhatsApp</div>
+                <div class="text-white toggle-txt font-medium tracking-wide group-hover:text-[#00f5a0] transition-colors">+92 307 4751470</div>
+              </div>
+            </a>
+            <a href="mailto:qasimjutt90159039@gmail.com" id="contactEmailCard" class="theme-card group flex items-center gap-5 bg-[#0d1626] border border-white/5 rounded-[16px] p-6 transition-all duration-500 hover:border-[#00d9f5]/30 hover:scale-[1.02] hover:shadow-[0_15px_30px_rgba(0,217,245,0.08)]">
+              <div id="mailIcon" class="w-12 h-12 rounded-[10px] bg-[#00d9f5]/10 border border-[#00d9f5]/20 flex items-center justify-center text-[#00d9f5] group-hover:bg-[#00d9f5] group-hover:text-[#060b14] transition-all duration-300"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+              <div>
+                <div class="text-[0.7rem] text-[#6c7a9c] font-bold tracking-widest uppercase mb-0.5">Official Email</div>
+                <div class="text-white toggle-txt font-medium tracking-wide group-hover:text-[#00f5a0] transition-colors break-all text-sm">qasimjutt90159039@gmail.com</div>
+              </div>
+            </a>
+            <div id="contactLocCard" class="theme-card flex items-center gap-5 bg-[#0d1626]/40 border border-white/5 rounded-[16px] p-6">
+              <div id="locIcon" class="w-12 h-12 rounded-[10px] bg-white/5 border border-white/10 flex items-center justify-center text-white/60"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div>
+                <div class="text-[0.7rem] text-[#6c7a9c] font-bold tracking-widest uppercase mb-0.5">Base Location</div>
+                <div class="text-white toggle-txt font-medium tracking-wide">Punjab, Pakistan</div>
+              </div>
+            </div>
+          </div>
+          <div id="socialCard" class="theme-card bg-[#0d1626] border border-white/5 rounded-[16px] p-6 text-center lg:text-left space-y-4 shadow-xl">
+            <div class="text-xs font-bold tracking-widest text-white/50 uppercase">Digital Coordinates</div>
+            <div class="flex flex-wrap gap-3 justify-center lg:justify-start">
+              <a href="https://github.com" target="_blank" class="px-4 py-2 bg-white/5 border border-white/10 text-xs font-semibold rounded-[6px] text-[#cdd6f4] hover:text-[#00f5a0] hover:border-[#00f5a0]/30 transition-all toggle-badge">GitHub</a>
+              <a href="https://linkedin.com" target="_blank" class="px-4 py-2 bg-white/5 border border-white/10 text-xs font-semibold rounded-[6px] text-[#cdd6f4] hover:text-[#00d9f5] hover:border-[#00d9f5]/30 transition-all toggle-badge">LinkedIn</a>
+              <a href="#" class="px-4 py-2 bg-white/5 border border-white/10 text-xs font-semibold rounded-[6px] text-[#cdd6f4] hover:text-white transition-all toggle-badge">Behance</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 scroll-animate-right">
+          <form id="contactForm" action="https://formspree.io/f/your-form-id" method="POST" class="theme-card bg-[#0d1626] border border-white/5 rounded-[20px] p-6 sm:p-8 lg:p-10 space-y-6 shadow-2xl relative overflow-hidden transition-colors duration-300">
+            <div id="formOrb" class="absolute w-[200px] h-[200px] bg-[radial-gradient(circle,rgba(0,245,160,0.03)_0%,transparent_70%)] -top-20 -right-20 pointer-events-none"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 relative z-10">
+              <div class="space-y-2">
+                <label class="text-[0.75rem] font-bold tracking-wider text-[#6c7a9c] uppercase">Your Name</label>
+                <input type="text" name="name" required placeholder="John Doe" class="w-full bg-[#060b14] border border-white/10 rounded-[8px] px-4 py-3 text-sm text-white focus:outline-none focus:border-[#00f5a0]/50 placeholder-white/20 transition-all form-input-theme">
+              </div>
+              <div class="space-y-2">
+                <label class="text-[0.75rem] font-bold tracking-wider text-[#6c7a9c] uppercase">Email Address</label>
+                <input type="email" name="email" required placeholder="name@example.com" class="w-full bg-[#060b14] border border-white/10 rounded-[8px] px-4 py-3 text-sm text-white focus:outline-none focus:border-[#00d9f5]/50 placeholder-white/20 transition-all form-input-theme">
+              </div>
+            </div>
+            <div class="space-y-2 relative z-10">
+              <label class="text-[0.75rem] font-bold tracking-wider text-[#6c7a9c] uppercase">Project Type / Subject</label>
+              <input type="text" name="subject" required placeholder="Frontend Contract, Full-time opening, UI Branding..." class="w-full bg-[#060b14] border border-white/10 rounded-[8px] px-4 py-3 text-sm text-white focus:outline-none focus:border-[#00f5a0]/50 placeholder-white/20 transition-all form-input-theme">
+            </div>
+            <div class="space-y-2 relative z-10">
+              <label class="text-[0.75rem] font-bold tracking-wider text-[#6c7a9c] uppercase">Message Details</label>
+              <textarea name="message" required rows="5" placeholder="Describe your project workflow guidelines, technical requirements or deadline targets..." class="w-full bg-[#060b14] border border-white/10 rounded-[8px] px-4 py-3 text-sm text-white focus:outline-none focus:border-[#00d9f5]/50 placeholder-white/20 transition-all resize-none form-input-theme"></textarea>
+            </div>
+            <div class="relative z-10 pt-2">
+              <button type="submit" id="submitFormBtn" class="w-full bg-gradient-to-r from-[#00f5a0] to-[#00d9f5] text-[#060b14] font-bold tracking-wider uppercase text-xs sm:text-sm py-4 rounded-[8px] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,245,160,0.3)] cursor-pointer">Transmit Encrypted Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer" class="relative z-10 text-center py-8 text-[#6c7a9c] text-[0.85rem] border-t border-white/5 transition-colors duration-300">
+    <p>Designed & Built by <span id="footerName" class="text-[#00f5a0]">Qasim Ali</span> &copy; 2026</p>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById('themeToggle');
+    const moonIcon = document.getElementById('themeMoon');
+    const sunIcon = document.getElementById('themeSun');
+
+    // DOM Inversion targets
+    const navbar = document.getElementById('navbar');
+    const navLogo = document.getElementById('navLogo');
+    const logoDot = document.getElementById('logoDot');
+    const hireMeBtn = document.getElementById('hireMeBtn');
+    const statusBadge = document.getElementById('statusBadge');
+    const badgeDot = document.getElementById('badgeDot');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroName = document.getElementById('heroName');
+    const typingCursor = document.getElementById('typingCursor');
+    const heroDesc = document.getElementById('heroDesc');
+    const viewWorkBtn = document.getElementById('viewWorkBtn');
+    const contactBtn = document.getElementById('contactBtn');
+    const photoGlow = document.getElementById('photoGlow');
+    const photoFrame = document.getElementById('photoFrame');
+    const badgeExp = document.getElementById('badgeExp');
+    const badgeExpText = document.getElementById('badgeExpText');
+    const footer = document.getElementById('footer');
+    const footerName = document.getElementById('footerName');
+    const formOrb = document.getElementById('formOrb');
+    const submitFormBtn = document.getElementById('submitFormBtn');
+    const aboutQuote = document.getElementById('aboutQuote');
+    const availTag = document.getElementById('availTag');
+
+    const aboutHeadingCard = document.getElementById('aboutHeadingCard');
+    const biographyLabel = document.getElementById('biographyLabel');
+    const aboutTitle = document.getElementById('aboutTitle');
+    const qualCard = document.getElementById('qualCard');
+    const qualTitle = document.getElementById('qualTitle');
+    const perfTitle = document.getElementById('perfTitle');
+    const qualFooter = document.getElementById('qualFooter');
+    const skillsLabel = document.getElementById('skillsLabel');
+    const skillsTitle = document.getElementById('skillsTitle');
+    const skillCard1 = document.getElementById('skillCard1');
+    const skillCard2 = document.getElementById('skillCard2');
+    const projectsLabel = document.getElementById('projectsLabel');
+    const projectsTitle = document.getElementById('projectsTitle');
+    const projectCounter = document.getElementById('projectCounter');
+    const pCard1 = document.getElementById('pCard1');
+    const pCard2 = document.getElementById('pCard2');
+    const pCard3 = document.getElementById('pCard3');
+    const contactHeading = document.getElementById('contactHeading');
+    const contactLabel = document.getElementById('contactLabel');
+    const contactTitle = document.getElementById('contactTitle');
+    const contactDesc = document.getElementById('contactDesc');
+    const contactForm = document.getElementById('contactForm');
+    const contactPhoneCard = document.getElementById('contactPhoneCard');
+    const contactEmailCard = document.getElementById('contactEmailCard');
+    const contactLocCard = document.getElementById('contactLocCard');
+    const socialCard = document.getElementById('socialCard');
+    const marqueeContainer = document.getElementById('marqueeContainer');
+    
+    const toggleTexts = document.querySelectorAll('.toggle-txt');
+    const toggleBadges = document.querySelectorAll('.toggle-badge');
+    const formInputs = document.querySelectorAll('.form-input-theme');
+    const navA = document.querySelectorAll('#navLinks a');
+    const progressFills = document.querySelectorAll('.progress-fill');
+    const progressPercents = document.querySelectorAll('.progress-percent');
+    const progressBgs = document.querySelectorAll('.progress-bar-bg');
+    const marqueeTexts = document.querySelectorAll('.marquee-text');
+    const marqueeDots = document.querySelectorAll('.marquee-dot');
+    const skillIcons = document.querySelectorAll('.skill-icon');
+    const skillTitles = document.querySelectorAll('.skill-title');
+    const skillDescs = document.querySelectorAll('.skill-desc');
+    const buildTexts = document.querySelectorAll('.build-txt');
+    const projTags = document.querySelectorAll('.proj-tag');
+    const projTitles = document.querySelectorAll('.card-proj-title');
+    const projDescs = document.querySelectorAll('.card-proj-desc');
+    const projBtns = document.querySelectorAll('.proj-btn');
+
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-theme');
+      
+      if(document.body.classList.contains('light-theme')) {
+        // --- 1. LIGHT MODE SYSTEM RULES (PROFESSIONAL INDIGO ARCHITECTURE) ---
+        document.body.style.backgroundColor = '#f1f5f9';
+        document.body.style.color = '#334155';
+        
+        moonIcon.classList.replace('block', 'hidden');
+        sunIcon.classList.replace('hidden', 'block');
+        toggleBtn.style.color = '#1e40af';
+        toggleBtn.style.backgroundColor = '#e2e8f0';
+        toggleBtn.style.borderColor = '#cbd5e1';
+
+        // Background elements tuning
+        document.getElementById('orb1').style.opacity = '0';
+        document.getElementById('orb2').style.opacity = '0';
+        if(formOrb) formOrb.style.opacity = '0';
+
+        // Navbar light mode
+        navbar.classList.replace('bg-[#060b14]/85', 'bg-white/90');
+        navbar.style.borderBottomColor = '#cbd5e1';
+        navLogo.style.color = '#0f172a';
+        logoDot.style.color = '#1e40af';
+        hireMeBtn.classList.replace('text-[#00f5a0]', 'text-[#1e40af]');
+        hireMeBtn.classList.replace('border-[#00f5a0]', 'border-[#1e40af]');
+        hireMeBtn.classList.replace('hover:text-[#060b14]', 'hover:text-white');
+        hireMeBtn.classList.replace('hover:bg-[#00f5a0]', 'hover:bg-[#1e40af]');
+        navA.forEach(a => a.style.color = '#475569');
+
+        // Hero components optimization
+        statusBadge.classList.replace('bg-[#00f5a0]/10', 'bg-blue-50');
+        statusBadge.classList.replace('border-[#00f5a0]/20', 'border-blue-200');
+        statusBadge.style.color = '#1e40af';
+        badgeDot.classList.replace('bg-[#00f5a0]', 'bg-[#1e40af]');
+        heroTitle.style.color = '#0f172a';
+        heroName.classList.replace('from-[#00f5a0]', 'from-[#1e40af]');
+        heroName.classList.replace('to-[#00d9f5]', 'to-[#3b82f6]');
+        
+        // TYPING ANIMATION COLOR MANAGEMENT FOR LIGHT MODE
+        typingCursor.classList.replace('text-white', 'text-[#0f172a]');
+        typingCursor.style.borderColor = '#1e40af';
+        document.getElementById('typingWrapper').classList.replace('text-[#6c7a9c]', 'text-slate-600');
+
+        heroDesc.style.color = '#475569';
+        viewWorkBtn.classList.replace('bg-[#00f5a0]', 'bg-[#1e40af]');
+        viewWorkBtn.classList.replace('text-[#060b14]', 'text-white');
+        contactBtn.style.color = '#0f172a';
+        contactBtn.classList.replace('border-white/15', 'border-slate-300');
+
+        // Hero Photo Workspace 
+        photoGlow.style.opacity = '0';
+        photoFrame.style.backgroundColor = '#e2e8f0';
+        photoFrame.classList.replace('border-white/10', 'border-slate-200');
+        badgeExp.style.backgroundColor = '#ffffff';
+        badgeExp.classList.replace('border-white/10', 'border-slate-200');
+        badgeExpText.classList.replace('bg-gradient-to-r', 'text-[#0f172a]');
+
+        // --- ABOUT SECTION INTENSE REFACTORING FOR LIGHT MODE ---
+        document.getElementById('about').classList.replace('bg-[#080f1c]/40', 'bg-slate-50/50');
+        document.getElementById('about').classList.replace('border-t-white/5', 'border-t-slate-200');
+        aboutHeadingCard.style.backgroundColor = '#ffffff';
+        aboutHeadingCard.classList.replace('border-white/5', 'border-slate-200');
+        biographyLabel.style.color = '#1e40af';
+        aboutTitle.style.color = '#0f172a';
+        aboutQuote.classList.replace('border-[#00f5a0]', 'border-[#1e40af]');
+        aboutQuote.classList.replace('bg-white/5', 'bg-slate-100/70');
+        aboutQuote.classList.replace('text-white/70', 'text-slate-700');
+        aboutTextContent.classList.replace('text-[#6c7a9c]', 'text-slate-600');
+
+        // Profile specifications matrices
+        qualCard.style.backgroundColor = '#ffffff';
+        qualCard.classList.replace('border-white/5', 'border-slate-200');
+        qualTitle.style.color = '#0f172a';
+        qualTitle.classList.replace('border-b-white/10', 'border-b-slate-200');
+        perfTitle.style.color = '#0f172a';
+        buildTexts.forEach(bt => bt.classList.replace('text-[#6c7a9c]', 'text-slate-500'));
+        qualFooter.classList.replace('border-t-white/10', 'border-t-slate-200');
+        availTag.style.color = '#1e40af';
+        availTag.style.backgroundColor = '#eff6ff';
+
+        // Proficiency bar updates
+        progressPercents.forEach(p => p.classList.replace('text-[#00f5a0]', 'text-[#1e40af]'));
+        progressBgs.forEach(b => {
+          b.style.backgroundColor = '#f1f5f9';
+          b.classList.replace('border-white/5', 'border-slate-200');
+        });
+        progressFills.forEach(f => f.classList.replace('from-[#00f5a0]', 'from-[#1e40af]'));
+
+        // Capabilities strip tracking adjustments
+        skillsLabel.style.color = '#1e40af';
+        skillsTitle.style.color = '#0f172a';
+        document.getElementById('skills').classList.replace('border-t-white/5', 'border-t-slate-200');
+        marqueeContainer.style.backgroundColor = '#ffffff';
+        marqueeContainer.classList.replace('border-y-white/5', 'border-y-slate-200');
+        marqueeTexts.forEach(mt => mt.classList.replace('text-white', 'text-slate-700'));
+        marqueeDots.forEach(dot => dot.classList.replace('bg-[#00f5a0]', 'bg-[#1e40af]'));
+
+        // Skills detail blocks
+        const skillCards = [skillCard1, skillCard2];
+        skillCards.forEach(sc => {
+          if(sc) {
+            sc.style.backgroundColor = '#ffffff';
+            sc.classList.replace('border-white/5', 'border-slate-200');
+          }
+        });
+        skillIcons.forEach(icon => {
+          icon.classList.replace('text-[#00f5a0]', 'text-[#1e40af]');
+          icon.classList.replace('text-[#00d9f5]', 'text-[#1e40af]');
+        });
+        skillTitles.forEach(t => t.classList.replace('text-white', 'text-[#0f172a]'));
+        skillDescs.forEach(sd => sd.classList.replace('text-[#6c7a9c]', 'text-slate-600'));
+
+        // Featured projects conversion loop
+        document.getElementById('projects').classList.replace('border-t-white/5', 'border-t-slate-200');
+        document.getElementById('projects').classList.replace('bg-[#080f1c]/40', 'bg-slate-50/50');
+        projectsLabel.style.color = '#1e40af';
+        projectsTitle.style.color = '#0f172a';
+        projectCounter.classList.replace('bg-[#060b14]/50', 'bg-white');
+        projectCounter.classList.replace('border-white/10', 'border-slate-200');
+        
+        const projCards = [pCard1, pCard2, pCard3];
+        projCards.forEach(pc => {
+          if(pc) {
+            pc.style.backgroundColor = '#ffffff';
+            pc.classList.replace('border-white/5', 'border-slate-200');
+          }
+        });
+        projTags.forEach(tag => {
+          tag.classList.replace('bg-[#060b14]/80', 'bg-white/90');
+          tag.classList.replace('text-[#00f5a0]', 'text-[#1e40af]');
+          tag.classList.replace('text-[#00d9f5]', 'text-[#1e40af]');
+          tag.classList.replace('text-[#3b82f6]', 'text-[#1e40af]');
+          tag.classList.replace('border-[#00f5a0]/20', 'border-slate-200');
+          tag.classList.replace('border-[#00d9f5]/20', 'border-slate-200');
+          tag.classList.replace('border-[#3b82f6]/20', 'border-slate-200');
+        });
+        projTitles.forEach(title => title.classList.replace('text-white', 'text-slate-900'));
+        projDescs.forEach(d => d.classList.replace('text-[#6c7a9c]', 'text-slate-600'));
+        projBtns.forEach(btn => btn.classList.replace('text-white', 'text-[#1e40af]'));
+
+        // Expanded interactive contact hub mapping
+        document.getElementById('contact').classList.replace('border-t-white/5', 'border-t-slate-200');
+        contactLabel.style.color = '#1e40af';
+        contactTitle.style.color = '#0f172a';
+        contactDesc.classList.replace('text-[#6c7a9c]', 'text-slate-600');
+        
+        const contactCards = [contactForm, contactPhoneCard, contactEmailCard, contactLocCard, socialCard];
+        contactCards.forEach(cc => {
+          if(cc) {
+            cc.style.backgroundColor = '#ffffff';
+            cc.classList.replace('border-white/5', 'border-slate-200');
+            cc.classList.add('shadow-sm');
+          }
+        });
+        document.getElementById('phoneIcon').classList.replace('bg-[#00f5a0]/10', 'bg-blue-50');
+        document.getElementById('phoneIcon').classList.replace('text-[#00f5a0]', 'text-[#1e40af]');
+        document.getElementById('mailIcon').classList.replace('bg-[#00d9f5]/10', 'bg-blue-50');
+        document.getElementById('mailIcon').classList.replace('text-[#00d9f5]', 'text-[#1e40af]');
+        document.getElementById('locIcon').classList.replace('bg-white/5', 'bg-slate-100');
+        document.getElementById('locIcon').classList.replace('text-white/60', 'text-slate-500');
+
+        submitFormBtn.classList.replace('from-[#00f5a0]', 'from-[#1e40af]');
+        submitFormBtn.classList.replace('to-[#00d9f5]', 'to-[#1d4ed8]');
+        submitFormBtn.classList.replace('text-[#060b14]', 'text-white');
+
+        formInputs.forEach(input => {
+          input.style.backgroundColor = '#f8fafc';
+          input.style.color = '#0f172a';
+          input.classList.replace('border-white/10', 'border-slate-200');
+        });
+        toggleBadges.forEach(tb => {
+          tb.style.backgroundColor = '#f1f5f9';
+          tb.style.color = '#0f172a';
+          tb.classList.replace('border-white/10', 'border-slate-200');
+        });
+        toggleTexts.forEach(t => t.classList.replace('text-white', 'text-slate-900'));
+        footer.classList.replace('border-t-white/5', 'border-t-slate-200');
+        footerName.classList.replace('text-[#00f5a0]', 'text-[#1e40af]');
+
+      } else {
+        // --- 2. DARK CYBER CORE SPECIFICATIONS (ROLLBACK MECHANICS) ---
+        document.body.style.backgroundColor = '#060b14';
+        document.body.style.color = '#cdd6f4';
+        
+        sunIcon.classList.replace('block', 'hidden');
+        moonIcon.classList.replace('hidden', 'block');
+        toggleBtn.style.color = '#00f5a0';
+        toggleBtn.style.backgroundColor = 'rgba(255,255,255,0.05)';
+        toggleBtn.style.borderColor = 'rgba(255,255,255,0.1)';
+
+        document.getElementById('orb1').style.opacity = '1';
+        document.getElementById('orb2').style.opacity = '1';
+        if(formOrb) formOrb.style.opacity = '1';
+
+        navbar.classList.replace('bg-white/90', 'bg-[#060b14]/85');
+        navbar.style.borderBottomColor = 'rgba(0, 245, 160, 0.1)';
+        navLogo.style.color = '#ffffff';
+        logoDot.style.color = '#00f5a0';
+        hireMeBtn.classList.replace('text-[#1e40af]', 'text-[#00f5a0]');
+        hireMeBtn.classList.replace('border-[#1e40af]', 'border-[#00f5a0]');
+        hireMeBtn.classList.replace('hover:text-white', 'hover:text-[#060b14]');
+        hireMeBtn.classList.replace('hover:bg-[#1e40af]', 'hover:bg-[#00f5a0]');
+        navA.forEach(a => a.style.color = '#6c7a9c');
+
+        statusBadge.classList.replace('bg-blue-50', 'bg-[#00f5a0]/10');
+        statusBadge.classList.replace('border-blue-200', 'border-[#00f5a0]/20');
+        statusBadge.style.color = '#00f5a0';
+        badgeDot.classList.replace('bg-[#1e40af]', 'bg-[#00f5a0]');
+        heroTitle.style.color = '#ffffff';
+        heroName.classList.replace('from-[#1e40af]', 'from-[#00f5a0]');
+        heroName.classList.replace('to-[#3b82f6]', 'to-[#00d9f5]');
+        
+        // ROLLBACK TYPING ANIMATION COLOR FOR DARK MODE
+        typingCursor.classList.replace('text-[#0f172a]', 'text-white');
+        typingCursor.style.borderColor = '#00f5a0';
+        document.getElementById('typingWrapper').classList.replace('text-slate-600', 'text-[#6c7a9c]');
+
+        heroDesc.style.color = '#6c7a9c';
+        viewWorkBtn.classList.replace('bg-[#1e40af]', 'bg-[#00f5a0]');
+        viewWorkBtn.classList.replace('text-white', 'text-[#060b14]');
+        contactBtn.style.color = '#ffffff';
+        contactBtn.classList.replace('border-slate-300', 'border-white/15');
+
+        photoGlow.style.opacity = '1';
+        photoFrame.style.backgroundColor = '#0d1626';
+        photoFrame.classList.replace('border-slate-200', 'border-white/10');
+        badgeExp.style.backgroundColor = 'rgba(6,11,20,0.9)';
+        badgeExp.classList.replace('border-slate-200', 'border-white/10');
+        badgeExpText.classList.replace('text-[#0f172a]', 'bg-gradient-to-r');
+
+        // Rollback About components
+        document.getElementById('about').classList.replace('bg-slate-50/50', 'bg-[#080f1c]/40');
+        document.getElementById('about').classList.replace('border-t-slate-200', 'border-t-white/5');
+        aboutHeadingCard.style.backgroundColor = '#0d1626';
+        aboutHeadingCard.classList.replace('border-slate-200', 'border-white/5');
+        biographyLabel.style.color = '#00f5a0';
+        aboutTitle.style.color = '#ffffff';
+        aboutQuote.classList.replace('border-[#1e40af]', 'border-[#00f5a0]');
+        aboutQuote.classList.replace('bg-slate-100/70', 'bg-white/5');
+        aboutQuote.classList.replace('text-slate-700', 'text-white/70');
+        aboutTextContent.classList.replace('text-slate-600', 'text-[#6c7a9c]');
+
+        qualCard.style.backgroundColor = '#0d1626';
+        qualCard.classList.replace('border-slate-200', 'border-white/5');
+        qualTitle.style.color = '#ffffff';
+        qualTitle.classList.replace('border-b-slate-200', 'border-b-white/10');
+        perfTitle.style.color = '#ffffff';
+        buildTexts.forEach(bt => bt.classList.replace('text-slate-500', 'text-[#6c7a9c]'));
+        qualFooter.classList.replace('border-t-slate-200', 'border-t-white/10');
+        availTag.style.color = '#00f5a0';
+        availTag.style.backgroundColor = 'rgba(0,245,160,0.1)';
+
+        progressPercents.forEach(p => p.classList.replace('text-[#1e40af]', 'text-[#00f5a0]'));
+        progressBgs.forEach(b => {
+          b.style.backgroundColor = '#060b14';
+          b.classList.replace('border-slate-200', 'border-white/5');
+        });
+        progressFills.forEach(f => f.classList.replace('from-[#1e40af]', 'from-[#00f5a0]'));
+
+        document.getElementById('skills').classList.replace('border-t-slate-200', 'border-t-white/5');
+        skillsLabel.style.color = '#00f5a0';
+        skillsTitle.style.color = '#ffffff';
+        marqueeContainer.style.backgroundColor = 'rgba(13,22,38,0.3)';
+        marqueeContainer.classList.replace('border-y-slate-200', 'border-y-white/5');
+        marqueeTexts.forEach(mt => mt.classList.replace('text-slate-700', 'text-white'));
+        marqueeDots.forEach(dot => dot.classList.replace('bg-[#1e40af]', 'bg-[#00f5a0]'));
+
+        const skillCards = [skillCard1, skillCard2];
+        skillCards.forEach(sc => {
+          if(sc) {
+            sc.style.backgroundColor = '#0d1626';
+            sc.classList.replace('border-slate-200', 'border-white/5');
+          }
+        });
+        skillIcons.forEach(icon => icon.classList.replace('text-[#1e40af]', 'text-[#00f5a0]'));
+        skillTitles.forEach(t => t.classList.replace('text-[#0f172a]', 'text-white'));
+        skillDescs.forEach(sd => sd.classList.replace('text-slate-600', 'text-[#6c7a9c]'));
+
+        document.getElementById('projects').classList.replace('border-t-slate-200', 'border-t-white/5');
+        document.getElementById('projects').classList.replace('bg-slate-50/50', 'bg-[#080f1c]/40');
+        projectsLabel.style.color = '#00f5a0';
+        projectsTitle.style.color = '#ffffff';
+        projectCounter.classList.replace('bg-white', 'bg-[#060b14]/50');
+        projectCounter.classList.replace('border-slate-200', 'border-white/10');
+        
+        const projCards = [pCard1, pCard2, pCard3];
+        projCards.forEach(pc => {
+          if(pc) {
+            pc.style.backgroundColor = '#0d1626';
+            pc.classList.replace('border-slate-200', 'border-white/5');
+          }
+        });
+        projTags.forEach(tag => {
+          tag.classList.replace('bg-white/90', 'bg-[#060b14]/80');
+          tag.classList.replace('text-[#1e40af]', 'text-[#00f5a0]');
+        });
+        projTitles.forEach(title => title.classList.replace('text-slate-900', 'text-white'));
+        projDescs.forEach(d => d.classList.replace('text-slate-600', 'text-[#6c7a9c]'));
+        projBtns.forEach(btn => btn.classList.replace('text-[#1e40af]', 'text-white'));
+
+        document.getElementById('contact').classList.replace('border-t-slate-200', 'border-t-white/5');
+        contactLabel.style.color = '#00f5a0';
+        contactTitle.style.color = '#ffffff';
+        contactDesc.classList.replace('text-slate-600', 'text-[#6c7a9c]');
+        
+        const contactCards = [contactForm, contactPhoneCard, contactEmailCard, contactLocCard, socialCard];
+        contactCards.forEach(cc => {
+          if(cc) {
+            cc.style.backgroundColor = '#0d1626';
+            cc.classList.replace('border-slate-200', 'border-white/5');
+            cc.classList.remove('shadow-sm');
+          }
+        });
+        document.getElementById('phoneIcon').classList.replace('bg-blue-50', 'bg-[#00f5a0]/10');
+        document.getElementById('phoneIcon').classList.replace('text-[#1e40af]', 'text-[#00f5a0]');
+        document.getElementById('mailIcon').classList.replace('bg-blue-50', 'bg-[#00d9f5]/10');
+        document.getElementById('mailIcon').classList.replace('text-[#1e40af]', 'text-[#00d9f5]');
+        document.getElementById('locIcon').classList.replace('bg-slate-100', 'bg-white/5');
+        document.getElementById('locIcon').classList.replace('text-slate-500', 'text-white/60');
+
+        submitFormBtn.classList.replace('from-[#1e40af]', 'from-[#00f5a0]');
+        submitFormBtn.classList.replace('to-[#1d4ed8]', 'to-[#00d9f5]');
+        submitFormBtn.classList.replace('text-white', 'text-[#060b14]');
+
+        formInputs.forEach(input => {
+          input.style.backgroundColor = '#060b14';
+          input.style.color = '#ffffff';
+          input.classList.replace('border-slate-200', 'border-white/10');
+        });
+        toggleBadges.forEach(tb => {
+          tb.style.backgroundColor = 'rgba(255,255,255,0.05)';
+          tb.style.color = '#cdd6f4';
+          tb.classList.replace('border-slate-200', 'border-white/10');
+        });
+        toggleTexts.forEach(t => t.classList.replace('text-slate-900', 'text-white'));
+        footer.classList.replace('border-t-slate-200', 'border-t-white/5');
+        footerName.classList.replace('text-[#1e40af]', 'text-[#00f5a0]');
+      }
+    });
+  </script>
+</body>
+</html>

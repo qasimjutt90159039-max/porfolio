@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Skills | Qasim Ali - Frontend Developer</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body { 
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: #ffffff; 
+            color: #0f172a;
+        }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -4px; left: 0; background-color: #8583E1;
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .skill-card-compact {
+            background: #ffffff;
+            border: 1px solid #f1f5f9;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .skill-card-compact:hover {
+            border-color: #8583E1;
+            box-shadow: 0 15px 30px -10px rgba(133, 131, 225, 0.2);
+            transform: translateY(-8px);
+        }
+
+        .timeline-dots {
+            position: fixed; right: 30px; top: 50%; transform: translateY(-50%);
+            display: flex; flex-direction: column; gap: 30px; z-index: 40;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #e2e8f0; transition: 0.3s; }
+        .dot.active { background: #8583E1; transform: scale(1.5); }
+    </style>
+</head>
+<body class="bg-white selection:bg-indigo-100 overflow-x-hidden">
+
+    <div class="max-w-[1600px] mx-auto min-h-screen bg-white relative overflow-hidden">
+
+        <!-- 1. NAVIGATION BAR -->
+        <nav class="flex flex-wrap items-center justify-between px-4 sm:px-8 md:px-16 py-4 md:py-6 sticky top-0 bg-white/90 backdrop-blur-md z-50 border-b border-slate-50 gap-y-4">
+            <div class="text-xl md:text-2xl font-extrabold tracking-tighter text-slate-900">
+                Qasim <span class="text-[#8583E1]">Ali.</span>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-x-3 sm:gap-x-6 md:gap-x-10 text-[10px] sm:text-xs md:text-sm font-bold text-slate-600 order-3 lg:order-2 w-full lg:w-auto">
+                 <a href="index.html" class="nav-link">Home</a>
+                 <a href="about.html" class="nav-link">About</a>
+                 <a href="skillonw.html" class="text-[#8583E1]">Skill</a>
+                <a href="project.html" class="nav-link">Works</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+                <a href="contect.html" class="nav-link">Contact</a>
+            </div>
+            
+            <div class="flex items-center gap-2 sm:gap-5 order-2 lg:order-3">
+                <a href="#" class="bg-[#8583E1] text-white px-3 sm:px-6 md:px-8 py-2 md:py-3 rounded-xl font-bold text-[10px] sm:text-xs md:text-sm shadow-lg shadow-indigo-100 hover:scale-105 transition-all whitespace-nowrap">Download CV</a>
+            </div>
+        </nav>
+
+        <!-- 2. SIDE DECORATION -->
+        <div class="hidden xl:flex timeline-dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot active"></div>
+            <div class="dot"></div>
+        </div>
+
+        <!-- 3. HERO SECTION (Reduced pb-0 to close gap) -->
+        <section class="px-6 sm:px-12 md:px-20 pt-12 pb-2 md:pt-20 md:pb-4 lg:pt-28 lg:pb-6">
+            <div class="max-w-3xl text-center md:text-left mx-auto md:mx-0" data-aos="fade-up">
+                <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                    <span class="text-[#8583E1] font-bold tracking-[0.2em] uppercase text-[10px] bg-indigo-50 px-3 py-1 rounded-md">Expertise</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 leading-tight mb-6">
+                    Frontend Engineering <br> 
+                    <span class="text-[#8583E1]">& Technical Stack.</span>
+                </h1>
+                <p class="text-slate-500 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mx-auto md:mx-0">
+                    I am Qasim Ali, focusing on high-performance web development with a clean, modular, and scalable approach.
+                </p>
+            </div>
+        </section>
+
+      <!-- 4. SKILLS SECTION (Reduced pt-0 to close gap) -->
+<section id="skills" class=" lg:mt-20 px-6 md:px-10 lg:px-16 pt-2 pb-24 bg-[#F8FAFC] relative overflow-hidden">
+    <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-96 h-96 bg-indigo-50 rounded-full blur-3xl opacity-50"></div>
+    <div class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-72 h-72 bg-blue-50 rounded-full blur-3xl opacity-50"></div>
+
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 relative z-10">
+        
+        <!-- LEFT SIDE -->
+        <div class="w-full lg:w-5/12" data-aos="fade-right">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-100 mb-5 shadow-sm">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#8583E1] opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#8583E1]"></span>
+                </span>
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Tech Stack 2024</span>
+            </div>
+            
+            <h2 class="text-slate-900 tracking-tighter leading-[1.2] mb-6">
+                <span class="text-3xl md:text-5xl font-black block mb-1">Technical</span>
+                <span class="text-xl md:text-3xl font-extrabold text-slate-500">Craftsmanship</span>
+                <span class="text-xl md:text-3xl font-extrabold text-[#8583E1]">for the modern web.</span>
+            </h2>
+            
+            <p class="text-slate-500 text-sm md:text-base leading-relaxed max-w-sm mb-8 font-medium">
+                I bridge the gap between complex logic and elegant design using a curated selection of high-performance frontend tools.
+            </p>
+            
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="#projects" class="bg-slate-900 text-white px-7 py-3.5 rounded-xl font-bold text-xs shadow-lg shadow-slate-200 hover:bg-[#8583E1] hover:-translate-y-1 transition-all duration-300">
+                    View My Works
+                </a>
+                <a href="#contact" class="group flex items-center gap-2 text-slate-900 font-bold text-xs border-b border-slate-100 hover:border-[#8583E1] pb-1 transition-all">
+                    Start a Conversation
+                    <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE (Icons now have no hover effect) -->
+        <div class="w-full lg:w-[80%] grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5" data-aos="fade-left">
+            
+            <!-- Skill: HTML5 -->
+            <div class="group relative p-5 bg-white/60 backdrop-blur-sm rounded-[1.8rem] border border-slate-100 hover:border-white hover:bg-white hover:shadow-xl hover:shadow-indigo-100/50 transition-all duration-500">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-white rounded-xl shadow-sm transition-all duration-500">
+                       
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base font-bold text-slate-800">HTML5</h3>
+                        <div class="flex items-center gap-2 mt-1">
+                            <div class="flex-1 bg-slate-100 h-1 rounded-full overflow-hidden">
+                                <div class="bg-orange-500 h-full w-[95%] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-1000"></div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400">95%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill: CSS3 -->
+            <div class="group relative p-5 bg-white/60 backdrop-blur-sm rounded-[1.8rem] border border-slate-100 hover:border-white hover:bg-white hover:shadow-xl hover:shadow-indigo-100/50 transition-all duration-500">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-white rounded-xl shadow-sm transition-all duration-500">
+                      
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base font-bold text-slate-800">CSS3</h3>
+                        <div class="flex items-center gap-2 mt-1">
+                            <div class="flex-1 bg-slate-100 h-1 rounded-full overflow-hidden">
+                                <div class="bg-blue-600 h-full w-[92%] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-1000"></div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400">92%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill: JavaScript -->
+            <div class="group relative p-5 bg-white/60 backdrop-blur-sm rounded-[1.8rem] border border-slate-100 hover:border-white hover:bg-white hover:shadow-xl hover:shadow-indigo-100/50 transition-all duration-500">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-white rounded-xl shadow-sm transition-all duration-500">
+                     
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base font-bold text-slate-800">JavaScript</h3>
+                        <div class="flex items-center gap-2 mt-1">
+                            <div class="flex-1 bg-slate-100 h-1 rounded-full overflow-hidden">
+                                <div class="bg-yellow-500 h-full w-[88%] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-1000"></div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400">88%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill: React -->
+            <div class="group relative p-5 bg-white/60 backdrop-blur-sm rounded-[1.8rem] border border-slate-100 hover:border-white hover:bg-white hover:shadow-xl hover:shadow-indigo-100/50 transition-all duration-500">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-white rounded-xl shadow-sm transition-all duration-500">
+                     
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base font-bold text-slate-800">React.js</h3>
+                        <div class="flex items-center gap-2 mt-1">
+                            <div class="flex-1 bg-slate-100 h-1 rounded-full overflow-hidden">
+                                <div class="bg-cyan-500 h-full w-[90%] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-1000"></div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400">90%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill: Tailwind -->
+            <div class="group relative p-5 bg-white/60 backdrop-blur-sm rounded-[1.8rem] border border-slate-100 hover:border-white hover:bg-white hover:shadow-xl hover:shadow-indigo-100/50 transition-all duration-500">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-white rounded-xl shadow-sm transition-all duration-500">
+                      
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base font-bold text-slate-800">Tailwind</h3>
+                        <div class="flex items-center gap-2 mt-1">
+                            <div class="flex-1 bg-slate-100 h-1 rounded-full overflow-hidden">
+                                <div class="bg-sky-400 h-full w-[98%] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-1000"></div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400">98%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill: GitHub -->
+            <div class="group relative p-5 bg-white/60 backdrop-blur-sm rounded-[1.8rem] border border-slate-100 hover:border-white hover:bg-white hover:shadow-xl hover:shadow-indigo-100/50 transition-all duration-500">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-white rounded-xl shadow-sm transition-all duration-500">
+                       
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base font-bold text-slate-800">GitHub</h3>
+                        <div class="flex items-center gap-2 mt-1">
+                            <div class="flex-1 bg-slate-100 h-1 rounded-full overflow-hidden">
+                                <div class="bg-slate-900 h-full w-[85%] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-1000"></div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400">85%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+        <!-- 5. FOOTER -->
+        <footer class="text-center py-10 border-t border-slate-50 px-6">
+            <p class="text-slate-400 text-[8px] md:text-[10px] tracking-[0.4em] uppercase mb-2">© 2024 Qasim Ali | All Rights Reserved</p>
+            <span class="text-xl font-black tracking-tighter text-slate-900">QASIM <span class="text-indigo-500">ALI.</span></span>
+        </footer>
+
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ 
+            duration: 1000, 
+            once: true,
+            disable: 'mobile' 
+        });
+    </script>
+</body>
+</html>

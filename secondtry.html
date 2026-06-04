@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qasim Ali | Portfolio</title>
+    
+    <!-- 1. Tailwind CSS CDN (Iske bagair design nahi dikhega) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. AOS Animation Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        /* Custom Blob Animation */
+        @keyframes blob {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; }
+        }
+        .animate-blob {
+            animation: blob 8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-950">
+
+<section id="home" class="relative min-h-screen flex items-center justify-center p-4 md:p-8 overflow-hidden">
+    
+    <!-- Main Glassmorphism Container -->
+    <div class="relative w-full max-w-7xl min-h-[85vh] bg-[#020617] border border-cyan-500/20 rounded-[40px] shadow-2xl shadow-cyan-900/20 overflow-hidden flex flex-col">
+        
+        <!-- Background Decorative Glows -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-cyan-600/10 blur-[120px] rounded-full"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-blue-600/10 blur-[120px] rounded-full"></div>
+
+        <!-- 1. Inner Navigation -->
+        <nav class="relative z-20 flex items-center justify-between px-6 md:px-10 py-8">
+            <div class="text-2xl font-black tracking-tighter text-white">
+                Port<span class="text-cyan-400">folio</span>
+            </div>
+            <div class="hidden lg:flex gap-8 text-sm font-medium text-slate-300">
+                <a href="#home" class="hover:text-cyan-400 transition">Home</a>
+                <a href="#about" class="hover:text-cyan-400 transition">About</a>
+                <a href="#services" class="hover:text-cyan-400 transition">Skills</a>
+                <a href="#works" class="hover:text-cyan-400 transition">Portfolio</a>
+                <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+            </div>
+            <button class="bg-gradient-to-r from-rose-500 to-pink-600 text-white px-5 py-2 rounded-lg text-sm font-bold shadow-lg hover:opacity-90 transition flex items-center gap-2">
+                Download CV
+            </button>
+        </nav>
+
+        <!-- 2. Hero Content Area -->
+        <div class="relative z-10 flex-grow flex flex-col lg:flex-row items-center px-6 md:px-10 gap-12 pb-10">
+            
+            <!-- Left Side: Profile Image with Blob -->
+            <div class="w-full lg:w-1/2 flex justify-center items-center" data-aos="fade-right" data-aos-duration="1000">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-cyan-500/30 animate-blob blur-2xl"></div>
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 border-4 border-cyan-400/50 animate-blob overflow-hidden shadow-[0_0_50px_rgba(34,211,238,0.3)]">
+                        <!-- Apni Photo ka path yahan check karein -->
+                        <img src="photo/12.png" alt="Qasim Ali" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Text Content -->
+            <div class="w-full lg:w-1/2 text-center lg:text-left" data-aos="fade-left" data-aos-duration="1000">
+                <h4 class="text-white text-xl font-medium mb-2">Hello, I'm</h4>
+                <h1 class="text-5xl md:text-7xl font-black text-white mb-4 tracking-tight">
+                    Qasim <span class="text-cyan-400">Ali</span>
+                </h1>
+                <h3 class="text-2xl md:text-3xl font-bold text-white mb-6">
+                    And I'm a <span class="text-cyan-400 border-r-2 border-cyan-400 pr-2" id="typing-text"></span>
+                </h3>
+                <p class="text-slate-400 text-base md:text-lg max-w-xl mb-8 leading-relaxed">
+                    Specializing in building exceptional digital experiences. I turn complex problems into elegant, responsive frontend solutions.
+                </p>
+
+                <!-- Social Icons -->
+                <div class="flex justify-center lg:justify-start gap-4 mb-8 text-cyan-400">
+                    <!-- GitHub/LinkedIn Icons Simplified -->
+                    <a href="#" class="p-2 border border-cyan-500/30 rounded-lg hover:bg-cyan-500 hover:text-white transition">LinkedIn</a>
+                    <a href="#" class="p-2 border border-cyan-500/30 rounded-lg hover:bg-cyan-500 hover:text-white transition">GitHub</a>
+                </div>
+
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                    <button class="bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold px-8 py-3 rounded-lg transition-all">Hire Me</button>
+                    <button class="border-2 border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-white font-bold px-8 py-3 rounded-lg transition-all">Contact Me</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Bottom Stats Bar -->
+        <div class="relative z-10 border-t border-cyan-500/20 bg-slate-950/50 backdrop-blur-sm py-8 px-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center md:text-left">
+                <div class="border-r border-cyan-500/20 last:border-0">
+                    <h3 class="text-3xl font-bold text-white"><span class="counter" data-target="3">0</span>+</h3>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Years Experience</p>
+                </div>
+                <div class="border-r border-cyan-500/20 last:border-0">
+                    <h3 class="text-3xl font-bold text-white"><span class="counter" data-target="50">0</span>+</h3>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Projects Done</p>
+                </div>
+                <div class="border-r border-cyan-500/20 last:border-0">
+                    <h3 class="text-3xl font-bold text-white"><span class="counter" data-target="15">0</span>+</h3>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Skills Mastered</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold text-white"><span class="counter" data-target="100">0</span>%</h3>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- 
+abouts-section -->
+<!-- 3. ABOUT SECTION (Clean & Professional Version) -->
+<section id="about" class="relative py-24 px-6 md:px-16 bg-slate-950 overflow-hidden">
+    
+    <!-- Background Decorative Elements (Subtle) -->
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-cyan-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-full bg-gradient-to-r from-cyan-500/5 to-transparent pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+        <div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+            
+            <!-- Left Side: Professional Image Layout (Minimalist) -->
+            <div class="w-full lg:w-5/12 relative" data-aos="fade-right" data-aos-duration="1000">
+                <div class="relative z-10">
+                    <!-- Clean Cut-out Image with Glow -->
+                    <img src="photo/9.png" alt="Qasim Ali" class="w-full h-auto object-contain relative z-10 filter drop-shadow-[0_0_30px_rgba(34,211,238,0.2)]">
+                    
+                    <!-- Abstract Background Shape (Not a Card) -->
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 border-l-4 border-b-4 border-cyan-500/30"></div>
+                    <div class="absolute -top-10 -right-10 w-40 h-40 border-r-4 border-t-4 border-cyan-500/30"></div>
+                </div>
+                
+                <!-- Floating Experience Tag (Clean Typography) -->
+                <div class="absolute bottom-10 right-0 lg:-right-12 bg-slate-900/80 backdrop-blur-xl border border-cyan-500/20 px-8 py-4 rounded-2xl z-20 shadow-2xl">
+                    <h4 class="text-4xl font-black text-cyan-400">02</h4>
+                    <p class="text-[10px] uppercase tracking-[0.3em] text-slate-400 font-bold">Years Experience</p>
+                </div>
+            </div>
+
+            <!-- Right Side: Clean Typography Content -->
+            <div class="w-full lg:w-7/12" data-aos="fade-up" data-aos-duration="1000">
+                
+                <!-- Minimal Badge -->
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="h-[2px] w-12 bg-cyan-500"></div>
+                    <span class="text-cyan-400 font-bold uppercase tracking-[0.3em] text-xs">Identity</span>
+                </div>
+
+                <h2 class="text-5xl md:text-7xl font-black text-white mb-10 leading-[1.1]">
+                    Crafting <span class="text-transparent" style="-webkit-text-stroke: 1px #22d3ee;">Modern</span> <br>
+                    Web Experiences.
+                </h2>
+
+                <div class="space-y-8 text-slate-400">
+                    <p class="text-xl md:text-2xl leading-relaxed">
+                        I am <span class="text-white font-bold">Qasim Ali</span>, a Frontend Developer with a 
+                        <span class="text-cyan-400">3-Year CIT Diploma</span> background. I specialize in 
+                        translating complex designs into pixel-perfect, interactive reality.
+                    </p>
+
+                    <p class="text-lg leading-relaxed">
+                        With over 2 years of professional expertise, I have mastered the art of building 
+                        fast, responsive, and user-centric web applications. My focus is always on 
+                        clean code and seamless user journeys.
+                    </p>
+
+                    <!-- Key Details (No Cards, Just clean Layout) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-slate-800">
+                        <div>
+                            <h5 class="text-white font-bold text-lg mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                Education
+                            </h5>
+                            <p class="text-sm">CIT (3 Years Diploma)</p>
+                            <p class="text-[10px] text-slate-600 uppercase mt-1">Computer Information Technology</p>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-bold text-lg mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                Skills Focus
+                            </h5>
+                            <p class="text-sm italic">React, Tailwind, JavaScript</p>
+                            <p class="text-[10px] text-slate-600 uppercase mt-1">Frontend Development</p>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-8 pt-8">
+                        <a href="#contact" class="group flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full border border-cyan-500/50 flex items-center justify-center group-hover:bg-cyan-500 transition-all duration-300">
+                                <svg class="w-6 h-6 text-cyan-500 group-hover:text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </div>
+                            <span class="text-white font-bold tracking-widest uppercase text-sm">Let's Discuss Project</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // 1. Initialize AOS Animations
+    AOS.init();
+
+    // 2. Typing Effect
+    const words = ["Frontend Developer", "React Expert", "UI Designer"];
+    let i = 0, j = 0, isDeleting = false;
+    function type() {
+        let current = words[i];
+        document.getElementById("typing-text").textContent = isDeleting ? current.substring(0, j--) : current.substring(0, j++);
+        if (!isDeleting && j > current.length) { isDeleting = true; setTimeout(type, 2000); return; }
+        if (isDeleting && j < 0) { isDeleting = false; i = (i + 1) % words.length; }
+        setTimeout(type, isDeleting ? 50 : 100);
+    }
+
+    // 3. Counter Animation
+    function startCounters() {
+        document.querySelectorAll('.counter').forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const speed = target / 50;
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + speed);
+                    setTimeout(updateCount, 40);
+                } else counter.innerText = target;
+            };
+            updateCount();
+        });
+    }
+
+    window.onload = () => { type(); startCounters(); };
+</script>
+
+</body>
+</html>

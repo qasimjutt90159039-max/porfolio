@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qasim Ali - Portfolio</title>
+  
+  <!-- Aapki Local Tailwind Compiled CSS File -->
+   <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom Animations Jo Tailwind Utilities mein Custom Configurations Chahiti Hain -->
+  <style>
+    body { font-family: 'Space Grotesk', sans-serif; }
+    .font-syne { font-family: 'Syne', sans-serif; }
+    
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0,0); }
+      50% { transform: translate(30px, 30px); }
+    }
+    .animate-float-1 { animation: floatOrb 8s ease-in-out infinite; }
+    .animate-float-2 { animation: floatOrb 10s ease-in-out infinite reverse; }
+
+    @keyframes scrollTrack {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .animate-scroll { animation: scrollTrack 20s linear infinite; }
+
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+    .animate-scroll-line { animation: scrollLine 2s ease-in-out infinite; }
+
+    @keyframes pulse-custom {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    .animate-pulse-custom { animation: pulse-custom 2s infinite; }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    .animate-blink { animation: blink 0.8s step-end infinite; }
+  </style>
+</head>
+<body class="bg-[#060b14] text-[#cdd6f4] overflow-x-hidden relative min-h-screen selection:bg-[#00f5a0]/30">
+
+  <!-- BACKGROUND GRID -->
+  <div class="fixed inset-0 pointer-events-none z-0 bg-[linear-gradient(rgba(0,245,160,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,245,160,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
+
+  <!-- GLOW ORBS -->
+  <div class="fixed w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(0,245,160,0.08)_0%,transparent_70%)] -top-[200px] -left-[200px] rounded-full z-0 animate-float-1 pointer-events-none"></div>
+  <div class="fixed w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(0,217,245,0.07)_0%,transparent_70%)] -bottom-[100px] -right-[100px] rounded-full z-0 animate-float-2 pointer-events-none"></div>
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-[100] px-8 py-5 flex items-center justify-between bg-[#060b14]/85 backdrop-blur-xl border-b border-[#00f5a0]/10 transition-all duration-500">
+    <a href="#" class="font-syne text-2xl font-extrabold text-white tracking-tight">Qasim<span class="text-[#00f5a0]">.</span>Ali</a>
+    <ul class="hidden md:flex items-center gap-10 list-none">
+      <li><a href="index.html" class="text-[#6c7a9c] text-sm font-medium tracking-widest uppercase relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:bg-[#00f5a0] after:scale-x-0 after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 after:origin-left">Home</a></li>
+      <li><a href="about.html" class="text-[#6c7a9c] text-sm font-medium tracking-widest uppercase relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:bg-[#00f5a0] after:scale-x-0 after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 after:origin-left">About</a></li>
+      <li><a href="projects.html" class="text-[#6c7a9c] text-sm font-medium tracking-widest uppercase relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:bg-[#00f5a0] after:scale-x-0 after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 after:origin-left">Projects</a></li>
+      <li><a href="contact.html" class="text-[#6c7a9c] text-sm font-medium tracking-widest uppercase relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:bg-[#00f5a0] after:scale-x-0 after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 after:origin-left">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="bg-transparent border border-[#00f5a0] text-[#00f5a0] px-[1.4rem] py-2 rounded-[4px] text-[0.85rem] font-semibold tracking-widest uppercase duration-300 hover:bg-[#00f5a0] hover:text-[#060b14] hover:shadow-[0_0_20px_rgba(0,245,160,0.3)]">Hire Me</a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="relative z-10 min-h-screen flex flex-col md:flex-row items-center px-[5%] md:px-[8%] pt-28 pb-16 gap-12 md:gap-16">
+    <div class="flex-1 text-center md:text-left">
+      <div class="inline-flex items-center gap-2 bg-[#00f5a0]/10 border border-[#00f5a0]/20 text-[#00f5a0] text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-7">
+        <span class="w-1.5 h-1.5 bg-[#00f5a0] rounded-full animate-pulse-custom"></span> Available for Work
+      </div>
+      <h1 class="font-syne text-[2.8rem] sm:text-[4vw] md:text-[5.5rem] font-extrabold leading-[1.05] text-white mb-2">
+        Hi, I'm <span class="bg-gradient-to-r from-[#00f5a0] to-[#00d9f5] bg-clip-text text-transparent">Qasim Ali</span>
+      </h1>
+      <div class="font-syne text-[1.4rem] sm:text-[2.2vw] md:text-[2.5rem] font-bold text-[#6c7a9c] mb-7 min-h-[1.2em]">
+        I'm a <span id="typed" class="text-white"></span><span class="inline-block w-[3px] h-[1em] bg-[#00f5a0] ml-1 align-text-bottom animate-blink"></span>
+      </div>
+      <p class="text-[1.05rem] text-[#6c7a9c] leading-[1.8] max-w-[480px] mx-auto md:mx-0 mb-10">
+        I craft fast, beautiful, and responsive web experiences that users love. Turning ideas into pixel-perfect realities is my passion.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+        <a href="projects.html" class="inline-flex items-center gap-2 bg-[#00f5a0] text-[#060b14] px-8 py-3.5 rounded-[4px] font-bold text-[0.95rem] tracking-wide transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[0_10px_30px_rgba(0,245,160,0.3)]">
+          View My Work
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="contact.html" class="inline-flex items-center gap-2 bg-transparent border border-white/15 text-white px-8 py-3.5 rounded-[4px] font-semibold text-[0.95rem] transition-all duration-300 hover:border-white/40 hover:bg-white/5 hover:-translate-y-[3px]">
+          Contact Me
+        </a>
+      </div>
+    </div>
+
+    <!-- HERO IMAGE SIDE -->
+<!-- MAIN CONTAINER (Added 'group' class to trigger child animations on hover) -->
+<div class="w-full md:w-auto md:flex-[0_0_380px] relative group">
+  
+  <!-- IMAGE FRAME (Added smooth transition, hover scale, and soft shadow) -->
+  <div class="relative w-[260px] h-[320px] sm:w-[340px] sm:h-[420px] mx-auto 
+              transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
+              group-hover:scale-[1.04] group-hover:shadow-[0_0_40px_rgba(0,245,160,0.25)]
+              before:content-[''] before:absolute before:-inset-[2px] 
+              before:bg-[linear-gradient(135deg,#00f5a0,#00d9f5,transparent_60%)] 
+              before:rounded-[12px] before:-z-1 before:transition-transform before:duration-500
+              group-hover:before:rotate-3">
+    
+    <!-- IMAGE (Added scale-105, grayscale removal, and a tiny bit of rotation) -->
+    <div class="w-full h-full overflow-hidden rounded-[11px]">
+      <img src="photo/2.jpeg" alt="Qasim Ali" 
+           class="w-full h-full object-cover grayscale-[20%] transition-all duration-700 ease-out
+                  group-hover:scale-105 group-hover:grayscale-0 group-hover:rotate-1">
+    </div>
+    
+    <!-- EXPERIENCE BADGE (Added lift effect on hover and neon glow) -->
+    <div class="absolute -bottom-4 -right-4 bg-[#0d1626] border border-[#00f5a0]/20 rounded-[10px] p-4 
+                flex items-center gap-3 shadow-xl transition-all duration-500 delay-75
+                group-hover:-translate-y-2 group-hover:border-[#00f5a0]/50 
+                group-hover:shadow-[0_10px_25px_rgba(0,245,160,0.15)]">
+      <div class="font-syne text-[1.8rem] font-extrabold text-[#00f5a0] leading-none transition-transform duration-500 group-hover:scale-110">2+</div>
+      <div class="text-[0.75rem] text-[#6c7a9c] line-relaxed font-medium">Years of<br/>Experience</div>
+    </div>
+
+  </div>
+</div>
+
+    <!-- SCROLL CUE -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[#6c7a9c] text-[0.75rem] tracking-widest uppercase z-10">
+      <div class="w-[1px] h-[50px] bg-gradient-to-b from-transparent to-[#00f5a0] animate-scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- SKILLS STRIP -->
+  <div class="relative z-10 py-12 px-[8%] border-y border-white/5 overflow-hidden">
+    <p class="text-center text-[0.75rem] tracking-[0.15em] uppercase text-[#6c7a9c] mb-6">Technologies I Work With</p>
+    <div class="flex gap-6 w-max animate-scroll" id="skillsTrack">
+      <!-- Generated via JS -->
+    </div>
+  </div>
+
+  <!-- STATS SECTION -->
+  <section class="relative z-10 py-20 px-[8%] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div class="bg-[#0d1626] border border-white/6 rounded-[12px] p-8 text-center transition-all duration-300 hover:border-[#00f5a0]/20 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]">
+      <div class="font-syne text-[3rem] font-extrabold bg-gradient-to-r from-[#00f5a0] to-[#00d9f5] bg-clip-text text-transparent leading-none mb-2">20+</div>
+      <div class="text-[0.9rem] text-[#6c7a9c] font-medium">Projects Completed</div>
+    </div>
+    <div class="bg-[#0d1626] border border-white/6 rounded-[12px] p-8 text-center transition-all duration-300 hover:border-[#00f5a0]/20 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]">
+      <div class="font-syne text-[3rem] font-extrabold bg-gradient-to-r from-[#00f5a0] to-[#00d9f5] bg-clip-text text-transparent leading-none mb-2">15+</div>
+      <div class="text-[0.9rem] text-[#6c7a9c] font-medium">Happy Clients</div>
+    </div>
+    <div class="bg-[#0d1626] border border-white/6 rounded-[12px] p-8 text-center transition-all duration-300 hover:border-[#00f5a0]/20 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]">
+      <div class="font-syne text-[3rem] font-extrabold bg-gradient-to-r from-[#00f5a0] to-[#00d9f5] bg-clip-text text-transparent leading-none mb-2">2+</div>
+      <div class="text-[0.9rem] text-[#6c7a9c] font-medium">Years Experience</div>
+    </div>
+    <div class="bg-[#0d1626] border border-white/6 rounded-[12px] p-8 text-center transition-all duration-300 hover:border-[#00f5a0]/20 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]">
+      <div class="font-syne text-[3rem] font-extrabold bg-gradient-to-r from-[#00f5a0] to-[#00d9f5] bg-clip-text text-transparent leading-none mb-2">100%</div>
+      <div class="text-[0.9rem] text-[#6c7a9c] font-medium">Client Satisfaction</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 text-center py-8 text-[#6c7a9c] text-[0.85rem] border-t border-white/5">
+    <p>Designed & Built by <span class="text-[#00f5a0]">Qasim Ali</span> &copy; 2026</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // TYPING ANIMATION
+    const words = ['Frontend Developer.', 'UI Designer.', 'React Specialist.', 'Problem Solver.'];
+    let wordIndex = 0, charIndex = 0, deleting = false;
+    const el = document.getElementById('typed');
+
+    function type() {
+      const word = words[wordIndex];
+      if (!deleting) {
+        el.textContent = word.slice(0, ++charIndex);
+        if (charIndex === word.length) {
+          setTimeout(() => { deleting = true; type(); }, 1800);
+          return;
+        }
+      } else {
+        el.textContent = word.slice(0, --charIndex);
+        if (charIndex === 0) {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+        }
+      }
+      setTimeout(type, deleting ? 60 : 100);
+    }
+    type();
+
+    // SKILLS TRACK
+    const skills = ['HTML5','CSS3','JavaScript','Tailwind CSS','React.js','Next.js','Figma','Git & GitHub','Responsive Design','Bootstrap','GSAP','REST APIs'];
+    const track = document.getElementById('skillsTrack');
+    const doubled = [...skills, ...skills];
+    
+    doubled.forEach(s => {
+      const pill = document.createElement('div');
+      pill.className = 'flex-shrink-0 flex items-center gap-2 bg-white/5 border border-white/10 px-[1.2rem] py-2 rounded-full text-[0.85rem] font-medium text-[#cdd6f4] whitespace-nowrap transition-colors duration-300 hover:border-[#00f5a0]/30 hover:text-[#00f5a0]';
+      pill.innerHTML = `<span class="w-1.5 h-1.5 bg-[#00f5a0] rounded-full"></span>${s}`;
+      track.appendChild(pill);
+    });
+  </script>
+</body>
+</html>
